@@ -1,7 +1,7 @@
 import express from "express";
 import { pool } from "../db.js";
 
-const router = express.Router();
+export const router = express.Router();
 
 router.get("/", async (req, res) => {
   try {
@@ -54,17 +54,14 @@ router.get("/filtros", async (req, res) => {
       values.push(precio_min);
       filtros.push(`precio >= $${values.length}`);
     }
-
     if (precio_max) {
       values.push(precio_max);
       filtros.push(`precio <= $${values.length}`);
     }
-
     if (categoria) {
       values.push(categoria);
       filtros.push(`categoria = $${values.length}`);
     }
-
     if (metal) {
       values.push(metal);
       filtros.push(`metal = $${values.length}`);
@@ -82,5 +79,3 @@ router.get("/filtros", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
-export default router;
